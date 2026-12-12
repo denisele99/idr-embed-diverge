@@ -1,6 +1,6 @@
 # Training IDR-LM
 
-This directory contains code for training the IDR-LM protein language model and generating embeddings from the trained model.
+Training the IDR-LM protein language model (BERT trained on IDRs only) and generating embeddings from the trained model.
 
 ```text id="7p64nl"
 src/idr_diverge/IDR_LM_train/
@@ -23,11 +23,11 @@ pip install -e .
 
 | File | Description |
 |---|---|
-| `run_train_idrlm.py` | Command-line interface for running IDR-LM training. |
-| `train_idrlm.py` | Core model training implementation. |
-| `bert_config.json` | BERT model architecture definition. |
-| `idrlm_pretrain.yaml` | Training configuration specifying input/output paths and training hyperparameters. |
-| `idrlm_embed.py` | Embedding generation using a trained or randomly initialized IDR-LM model. |
+| `scripts/run_train_idrlm.py` | Command-line interface for running IDR-LM training. |
+| `src/IDR_train/train_idrlm.py` | Core model training implementation. |
+| `configs/bert_config.json` | BERT model architecture definition. |
+| `configs/idrlm_pretrain.yaml` | Training configuration specifying input/output paths and training hyperparameters. |
+| `configs/idrlm_embed.py` | Embedding generation using a trained or randomly initialized IDR-LM model. |
 
 ## Inputs
 

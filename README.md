@@ -1,9 +1,5 @@
 # idr_embed_divergence
 
-Protein language model analyses of functional divergence among intrinsically disordered regions (IDRs).
-
-## Overview
-
 This repository contains code to reproduce selected analyses from **Using Protein Language Model Embeddings to Identify Intrinsically Disordered Regions Driving Protein Family Diversification** ([manuscript in preparation]). 
 
 The code supports generating sequence embeddings, calculating neighbour distances and Family Neighbour Divergence (FND), inferring functional associations through Gene Ontology (GO) enrichment, and training a BERT on IDR sequences (IDR-LM).
@@ -11,26 +7,11 @@ The code supports generating sequence embeddings, calculating neighbour distance
 
 ## Contents
 
-- [Repository structure](#repository-structure)
 - [Installation](#installation)
 - [Input data](#input-data)
 - [Workflows](#analysis-workflows)
 - [Outputs](#outputs)
 
-## Repository structure
-
-| Location | Contents |
-| --- | --- |
-| `src/idr_diverge/` | Core Python modules for embedding generation and downstream analyses. |
-| `src/idr_diverge/IDR_LM_train/` | IDR-LM training code and model configuration files. |
-| `scripts/` | Entry-point scripts for running workflows. |
-| `configs/` | YAML configuration files specifying inputs, outputs, and analysis settings. |
-| `envs/` | Conda environments and dependencies for different workflows |
-| `data/` | Input datasets; see availability information below. |
-| `res/` or `results/` | Output locations specified in configuration files. |
-| `docs/` | Detailed workflow instructions. |
-
-Detailed workflow instructions should be placed in `docs/`; proposed documentation filenames are listed below.
 
 ## Installation
 
@@ -39,7 +20,7 @@ Detailed workflow instructions should be placed in `docs/`; proposed documentati
 
 ```bash
 git clone <repo-link>
-cd idr_embed_divergence
+cd idr_embed_diverge
 ```
 
 ### 2. Create the analysis environment
@@ -50,7 +31,7 @@ conda activate diverge_env
 pip install -e .
 ```
 
-Run these commands from the repository root. The editable installation makes the `idr_diverge` package available to the workflow scripts.
+Run these commands from the repository root. The installation makes the `idr_diverge` package available to the workflow scripts.
 
 ### 3. Create workflow-specific environments as needed
 
@@ -138,7 +119,7 @@ Generate embeddings for sequences in a single FASTA file or a directory of FASTA
 python scripts/get_embeddings.py --config configs/embed_config.yaml
 ```
 
-Set the embedding type, input path, output directory, and model/script paths in the configuration file. Paths in the embedding configuration are resolved relative to that configuration file.
+Set the embedding type, input path, output directory, and model/script paths in the configuration file. Paths in the embedding configuration are resolved relative to that configuration file location.
 
 **Output:** One HDF5 embedding file per input FASTA file.
 
@@ -146,7 +127,7 @@ Set the embedding type, input path, output directory, and model/script paths in 
 
 ### 2. Calculate neighbour distances and family neighbour divergence (FND)
 
-Compare neighbour distances between paralogous segments with an ortholog-based background. FND measures the difference between the average paralog neighbour distance and the expected ortholog/background neighbour distance.
+Compare neighbour distances between paralogous segments across species with an ortholog-based background. FND measures the difference between the average paralog neighbour distance and the expected ortholog neighbour distances.
 
 **Required inputs:** Background embeddings, ortholog embeddings, and a family-to-UniProt mapping. An ortholog annotation file is also required when ortholog filtering is enabled. The family mapping is not required when running only the random-background calculation.
 
@@ -215,5 +196,5 @@ Activate `lm_train`, then configure the training FASTA, model configuration, opt
 | GO enrichment | CSV containing enriched GO terms, adjusted p-values, and term counts per query. |
 | IDR-LM training | Model checkpoints and training logs. |
 
-Output paths are specified in the workflow configurations. Full output schemas and examples belong in the corresponding workflow documentation.
+Output paths are specified in the workflow configurations. Full output schemas are in the corresponding workflow documentation.
 

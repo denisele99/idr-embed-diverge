@@ -35,11 +35,18 @@ python run_ndivergence.py ../configs/ndist_config.yml
 
 - background embeddings 
 - ortholog embeddings (file or directory)
+```text id="d5i9kl"
+    For directory of ortholog embeddings, file name format is:
+    {GENEID_ENSEMBLID}_ENSEMBL_ORTHOLOGUES_ALN_{SEGMENT}_{start}_{end}
+    E.g.: "A0A0A6YYL3_ENSG00000233917_ENSEMBL_ORTHOLOGUES_ALN_IDR_1_90_esm.h5"
+```
 - map of family name -> list of genes to embed (family_to_genes.json)
+    ```text id="d5i9kl"
+    family_to_genes.json
+    {"CDK": [GENE1, GENE2, ...]} Where GENE is the Uniprot ID
+    ```
+- Data for ortholog and background embeddings can be found on zenodo
 
-family_to_genes.json
-{"CDK": [GENE1, GENE2, ...]}
-Where GENE is the Uniprot ID
 
 ## Config
 
@@ -47,7 +54,7 @@ Where GENE is the Uniprot ID
 inputs:
   # Embedding file used as the background space for neighbour-rank calculations.
   # May be .csv or .h5. Typically all human IDR or domain embeddings.
-  background_emb: ../data/embed/human_idrs_pos_updated_esm_h_prefix.csv
+  background_emb: ../data/embed/human_idrs_esm1b.csv
 
   # Ortholog embedding file or directory of ortholog embedding files (.h5 or .csv).
   # Used to compute ortholog neighbour distances and/or family divergence.
@@ -80,7 +87,7 @@ ortholog_filter:
   min_species: 10
 
   # Ensembl ortholog annotation file used for filtering.
-  homolog_annotation: ../data/annotations/ensembl_homol_reference_10-10.pkl
+  homolog_annotation: ../data/annotations/ensembl_homol_reference.pkl
 
 neighbour_divergence:
   # Distance type:

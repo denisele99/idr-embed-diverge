@@ -1,6 +1,6 @@
 # GO Enrichment from Embedding Neighbours (or BLAST hits)
 
-This script identifies significantly enriched GO terms for protein regions by performing GO enrichment on their nearest neighbours in embedding space.
+This script identifies significantly enriched GO terms for protein regions by performing GO enrichment on their k-nearest neighbours in embedding space.
 
 Neighbours can be selected using:
 
@@ -9,6 +9,7 @@ Neighbours can be selected using:
 * `RANDOM`: random k neighbours as a background/control
 
 Default behaviour uses 50 nearest neighbours (`k = 50`).
+BLAST and RANDOM are used as controls
 
 ## Environment
 
