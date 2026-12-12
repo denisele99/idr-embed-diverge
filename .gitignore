@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.pyc
+
+# Environments
+.env
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+/notebooks/*
+!/notebooks/final_notebooks/
+!/notebooks/final_notebooks/**
+
+#File types
+*.log
+*.pyc
+*.out
+#*.ipynb
+*.h5
+*.csv
+*.pkl
+*.tsv
+#*.txt
+*.svg
+*.fasta
+*.zip
+
+# Data 
+data/neighbour_dist_test/
+data/neighbour_distance_matrix/
+data/embeddings/
+
+zenodo/
+
+
+#Other
+#scripts_other/
+data_other/
+archive/
+scripts/wandb/
+res_other/
+src/idr_diverge/visualize/plotting.py
+
+
+# Results
+res/*
+#!res/.gitkeep
+
+#codes
+src/__pycache__/
+src/distances/__pycache__/
+src/distances/archive_scripts/
+#src/distances/current/
+src/distances/ndist_valr/
+
+
+
+logs/
+manuscript/
+readme/
+scripts_other/
+archive/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+# OS
+.DS_Store
+
